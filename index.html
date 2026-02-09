@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Playlist Downloader</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <span class="pill">Playlist to Zip</span>
+      <h1>Download playlists from YouTube, YouTube Music, or Spotify.</h1>
+      <p>
+        Paste a playlist URL, preview the songs, and export a zip bundle. This version
+        connects to a local backend that fetches real playlist data.
+      </p>
+    </header>
+
+    <main>
+      <section class="card input-card">
+        <h2>Playlist URL</h2>
+        <p>Supports YouTube, YouTube Music, and Spotify playlist links.</p>
+        <form id="playlist-form">
+          <label class="sr-only" for="playlist-url">Playlist URL</label>
+          <input
+            id="playlist-url"
+            name="playlist-url"
+            type="url"
+            placeholder="https://open.spotify.com/playlist/…"
+            required
+          />
+          <button type="submit" id="load-button">Load playlist</button>
+        </form>
+        <div class="badges">
+          <span>🔗 URL validation</span>
+          <span>🎧 Track listing</span>
+          <span>📦 Zip export</span>
+        </div>
+        <p class="helper" id="status-message">
+          Spotify downloads require Spotify API credentials on the server.
+        </p>
+      </section>
+
+      <section class="card playlist-card">
+        <div class="playlist-header">
+          <div>
+            <h2 id="playlist-title">No playlist loaded</h2>
+            <p id="playlist-meta">Add a playlist URL to preview tracks.</p>
+          </div>
+          <button id="download-zip" disabled>Download all</button>
+        </div>
+        <div class="playlist-grid">
+          <div class="playlist-cover" id="playlist-cover">
+            <span>♪</span>
+          </div>
+          <ol class="track-list" id="track-list">
+            <li class="empty">Tracks will appear here after loading a playlist.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card how-it-works">
+        <h2>How it works</h2>
+        <ol>
+          <li>Paste a playlist URL from YouTube, YouTube Music, or Spotify.</li>
+          <li>The backend fetches the track list and returns metadata for preview.</li>
+          <li>Export a zip file for the full playlist or download tracks individually.</li>
+        </ol>
+        <p class="note">
+          Ensure yt-dlp is installed on the server and Spotify credentials are configured
+          for Spotify playlists.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
